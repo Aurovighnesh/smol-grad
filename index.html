@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmolGrad - Neural Network Playground</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 SmolGrad</h1>
+            <p class="subtitle">A tiny scalar autograd engine with neural network capabilities</p>
+        </header>
+
+        <div class="main-content">
+            <div class="config-panel">
+                <h2>Network Configuration</h2>
+                
+                <div class="form-group">
+                    <label for="input-size">Input Size:</label>
+                    <input type="number" id="input-size" value="3" min="1" max="10">
+                </div>
+
+                <div class="form-group">
+                    <label for="hidden-layers">Hidden Layers (comma-separated):</label>
+                    <input type="text" id="hidden-layers" value="8,4,1" placeholder="e.g., 8,4,1">
+                </div>
+
+                <div class="form-group">
+                    <label for="learning-rate">Learning Rate:</label>
+                    <input type="number" id="learning-rate" value="0.05" step="0.001" min="0.001" max="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="epochs">Epochs:</label>
+                    <input type="number" id="epochs" value="100" min="1" max="5000">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="quick-mode" checked> Quick Mode (faster, fewer updates)
+                    </label>
+                </div>
+
+                <button id="train-btn" class="btn btn-primary">Train Network</button>
+                <button id="reset-btn" class="btn btn-secondary">Reset</button>
+            </div>
+
+            <div class="results-panel">
+                <h2>Training Results</h2>
+                
+                <div id="status" class="status">Initializing... Please wait while Pyodide loads (this may take 30-60 seconds on first load).</div>
+                
+                <div id="progress-container" style="display: none; margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                        <span id="progress-text">0%</span>
+                        <span id="epoch-text">Epoch 0/0</span>
+                    </div>
+                    <div style="width: 100%; height: 20px; background: #e0e0e0; border-radius: 10px; overflow: hidden;">
+                        <div id="progress-bar" style="height: 100%; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); width: 0%; transition: width 0.3s;"></div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="loss-chart"></canvas>
+                </div>
+
+                <div id="predictions" class="predictions-container">
+                    <h3>Predictions</h3>
+                    <div id="predictions-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <h2>About SmolGrad</h2>
+            <p>SmolGrad is a minimal autograd engine inspired by micrograd. It implements automatic differentiation and neural network training from scratch.</p>
+            <div class="features">
+                <div class="feature">
+                    <strong>Value Class:</strong> Automatic differentiation with backward propagation
+                </div>
+                <div class="feature">
+                    <strong>Neural Networks:</strong> Build and train MLPs with configurable layers
+                </div>
+                <div class="feature">
+                    <strong>Operations:</strong> Addition, multiplication, tanh, exp, and more
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
